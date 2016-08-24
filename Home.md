@@ -20,6 +20,17 @@ var client = new HttpClient(handler);
 client.GetAsync(myUrl);
 ```
 
+## Caching HTTP GET calls
+
+The InMemoryCacheHandler allows to cache HTTP GET results, and allows to specify different cache expiration times per `HttpStatusCode`. For example, a successful call could be cached for 1h, but a 500 InternalServerError only for 10s.
+
+```cs
+var handler = new InMemoryCacheHandler(new HttpClientHandler());
+var client = new HttpClient(handler);
+client.GetAsync(myUrl);
+client.GetAsync(myUrl); // it retrieves the 2nd call to the same URL from cache
+```
+
 ## Combining message handlers
 
 ```cs
